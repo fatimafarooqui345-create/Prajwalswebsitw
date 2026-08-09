@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prajwal Ghormare</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#141414; --panel:#181818; --panel-2:#0b0b0b; --red:#e50914; --white:#fff;
+  --grey-1:rgba(255,255,255,.7); --grey-2:rgba(255,255,255,.45); --hair:rgba(255,255,255,.1);
+  --green:#46d369;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--white);font-family:'Archivo',sans-serif;}
+::selection{background:var(--red);color:#fff;}
+.view{display:none;} .view.active-view{display:block;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 4vw;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent 100%);
+  transition:background .35s ease;
+}
+nav.scrolled{background:#141414;box-shadow:0 2px 14px rgba(0,0,0,.5);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;color:var(--red);background:none;border:none;cursor:pointer;}
+.nav-links{display:flex;gap:1.8rem;}
+.nav-links a{font-size:.85rem;color:var(--grey-1);text-decoration:none;cursor:pointer;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:#fff;font-weight:600;}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;background:none;border:none;cursor:pointer;}
+.hamburger span{display:block;width:20px;height:2px;background:#fff;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-5px);}
+.mobile-drawer{
+  position:fixed;inset:0;z-index:300;background:rgba(10,10,10,.98);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;
+  transform:translateY(-100%);transition:transform .4s cubic-bezier(.77,0,.18,1);
+}
+.mobile-drawer.open{transform:translateY(0);}
+.mobile-drawer a{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.03em;color:#fff;text-decoration:none;cursor:pointer;}
+.mobile-drawer a:hover{color:var(--red);}
+
+/* HERO */
+.hero{
+  position:relative;min-height:88vh;display:flex;align-items:flex-end;
+  overflow:hidden;padding:0 4vw 3.5rem;
+}
+.hero-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center 20%;
+  filter:brightness(.55) saturate(1.05);transform:scale(1.02);
+  background-color:#0b0b0b;
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(20,20,20,.15) 0%,rgba(20,20,20,0) 30%,rgba(20,20,20,.55) 70%,var(--bg) 100%),
+    linear-gradient(90deg,rgba(20,20,20,.85) 0%,rgba(20,20,20,.25) 45%,rgba(20,20,20,.05) 70%);
+}
+.hero-content{position:relative;z-index:2;max-width:640px;}
+.eyebrow-row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;font-size:.78rem;color:var(--grey-2);margin-bottom:.9rem;}
+.eyebrow-row .badge{border:1px solid var(--grey-2);padding:.1rem .5rem;font-size:.68rem;border-radius:2px;color:var(--grey-1);}
+h1.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:.005em;margin-bottom:1.1rem;text-shadow:0 4px 24px rgba(0,0,0,.5);}
+h1.title .r{color:var(--red);}
+.match{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;}
+.match-pct{color:var(--green);font-weight:700;font-size:1rem;}
+.match-label{font-size:.75rem;color:var(--grey-2);}
+.meta-row{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--grey-1);margin-bottom:1.4rem;}
+.meta-row span{display:flex;align-items:center;gap:.4rem;}
+.synopsis{font-size:1.02rem;line-height:1.7;color:var(--grey-1);max-width:600px;margin-bottom:1.5rem;}
+.synopsis strong{color:#fff;}
+.action-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.3rem;}
+.btn-play{display:inline-flex;align-items:center;gap:.6rem;background:var(--white);color:#000;font-weight:700;font-size:1.05rem;padding:.75rem 1.9rem;border:none;border-radius:4px;cursor:pointer;transition:background .2s;}
+.btn-play:hover{background:rgba(255,255,255,.75);}
+.btn-round{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--grey-2);background:rgba(42,42,42,.6);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s,transform .2s;}
+.btn-round:hover{border-color:#fff;transform:scale(1.06);}
+.cast-line{font-size:.85rem;color:var(--grey-2);margin-bottom:.35rem;}
+.cast-line b{color:var(--grey-1);font-weight:500;}
+
+/* HIGHLIGHT REEL */
+.info-col{padding:2.6rem 0 1rem;max-width:1300px;margin:0 auto;}
+.highlights{border-top:1px solid var(--hair);}
+.hl-header{display:flex;align-items:center;justify-content:space-between;padding:1.6rem 4vw 1rem;}
+.hl-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.03em;}
+.hl-header span{font-size:.72rem;color:var(--grey-2);}
+.hl-rail{
+  display:flex;gap:1rem;overflow-x:auto;scroll-behavior:smooth;
+  padding:.4rem 4vw 1.6rem;scrollbar-width:none;
+}
+.hl-rail::-webkit-scrollbar{display:none;}
+.hl-card{
+  flex:0 0 auto;width:260px;border-radius:8px;overflow:hidden;cursor:pointer;
+  background:var(--panel);border:1px solid var(--hair);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.hl-card:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(0,0,0,.55);border-color:var(--red);}
+.hl-thumb{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#050505;}
+.hl-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block;}
+.hl-card:hover .hl-thumb img{transform:scale(1.06);}
+.hl-thumb .hl-num{position:absolute;top:.5rem;left:.5rem;font-family:'Bebas Neue',sans-serif;font-size:.85rem;background:rgba(0,0,0,.55);padding:.1rem .5rem;border-radius:3px;color:var(--grey-1);}
+.hl-body{padding:.9rem 1rem 1.1rem;}
+.hl-body h3{font-size:.92rem;margin-bottom:.3rem;}
+.hl-body p{font-size:.78rem;color:var(--grey-2);line-height:1.5;}
+
+/* SHELF */
+.shelf{padding:1rem 4vw 1rem;max-width:1300px;margin:0 auto;}
+.shelf h2{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.03em;margin-bottom:1.2rem;}
+.shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;}
+.tile{
+  position:relative;border-radius:8px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--hair);background:linear-gradient(150deg,#222,#050505);
+  display:flex;align-items:flex-end;transition:transform .3s,box-shadow .3s;
+  aspect-ratio:2/3;height:auto;
+}
+.tile:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.55);border-color:var(--red);}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .4s;}
+.tile:hover img{transform:scale(1.06);}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 60%);}
+.tile-body{position:relative;z-index:2;padding:1.2rem 1.4rem;}
+.tile-kicker{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:.4rem;}
+.tile-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.02em;}
+.tile-sub{font-size:.8rem;color:var(--grey-1);margin-top:.3rem;}
+
+/* STATS STRIP */
+.strip{display:flex;flex-wrap:wrap;gap:2rem 3rem;justify-content:center;padding:3rem 4vw;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:2rem;}
+.stat{text-align:center;}
+.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--red);line-height:1;}
+.stat span{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey-2);}
+
+/* COVER HEADER */
+.cover{padding:7rem 4vw 2rem;max-width:1400px;margin:0 auto;}
+.cover-eyebrow{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem;}
+.cover-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5.5vw,4rem);letter-spacing:.02em;line-height:.95;}
+.cover-title span{color:var(--red);}
+.cover-sub{color:var(--grey-2);font-size:.9rem;margin-top:.6rem;max-width:620px;}
+
+/* ROWS */
+.rows-section{padding:0 0 5rem;max-width:1500px;margin:0 auto;}
+.row-block{margin-bottom:2.6rem;}
+.row-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.8rem;padding:0 4vw;}
+.row-head h3{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.04em;font-weight:400;text-transform:uppercase;color:#e8e8e8;}
+.row-head span{font-size:.72rem;color:var(--grey-2);}
+
+.rail-wrap{position:relative;}
+.rail{
+  display:flex;gap:.5rem;overflow-x:auto;scroll-behavior:smooth;
+  padding:.4rem 4vw 1rem;scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none;}
+.rail-arrow{
+  position:absolute;top:0;bottom:1rem;width:52px;z-index:10;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(90deg,rgba(20,20,20,.85),transparent);
+  border:none;color:#fff;font-size:1.4rem;cursor:pointer;opacity:0;
+  transition:opacity .2s;
+}
+.rail-wrap:hover .rail-arrow{opacity:1;}
+.rail-arrow.right{right:0;background:linear-gradient(270deg,rgba(20,20,20,.85),transparent);}
+.rail-arrow.left{left:0;}
+
+.rcard{
+  flex:0 0 auto;position:relative;border-radius:4px;overflow:hidden;background:var(--panel);
+  cursor:pointer;height:320px;width:220px;max-width:420px;
+  opacity:0;transform:translateY(16px) scale(1);
+  transition:opacity .5s,transform .28s ease,z-index 0s;
+}
+.rcard.visible{opacity:1;transform:translateY(0) scale(1);}
+.rcard img{height:100%;width:100%;object-fit:cover;background:#000;display:block;}
+.rcard .num-badge{position:absolute;top:.5rem;left:.5rem;font-family:'Bebas Neue',sans-serif;font-size:.85rem;background:rgba(0,0,0,.55);padding:.1rem .5rem;border-radius:3px;color:var(--grey-1);z-index:3;}
+.rcard .play-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .2s;opacity:0;z-index:2;}
+.rcard .card-info{
+  position:absolute;left:0;right:0;bottom:0;padding:.6rem .7rem .55rem;
+  background:linear-gradient(0deg,rgba(0,0,0,.95) 20%,rgba(0,0,0,.6) 70%,transparent);
+  opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;z-index:2;
+}
+.rcard .card-info .ci-label{font-size:.68rem;color:var(--grey-1);letter-spacing:.02em;display:flex;align-items:center;gap:.35rem;}
+.rcard .card-info .ci-label i{color:var(--red);font-size:.75rem;}
+.rcard:hover{
+  transform:translateY(-14px) scale(1.12);
+  box-shadow:0 24px 55px rgba(0,0,0,.65);
+  z-index:5;border-radius:6px;
+}
+.rcard:hover .play-ov{opacity:1;background:rgba(0,0,0,.15);}
+.rcard:hover .card-info{opacity:1;transform:translateY(0);}
+.rcard .play-ov i{font-size:1.6rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+
+/* VIDEO CARDS (Videos page rail) */
+.rcard.video-card .play-ov{opacity:1;background:rgba(0,0,0,.18);}
+.rcard.video-card .play-ov i{font-size:2.1rem;}
+.rcard.video-card video{height:100%;width:100%;object-fit:cover;background:#000;display:block;pointer-events:none;}
+
+/* FRIENDS PAGE (now a simple photo gallery) */
+.friends-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1.4rem;padding:1rem 4vw 4rem;max-width:1400px;margin:0 auto;
+}
+.friend-card{
+  position:relative;border-radius:10px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--hair);background:var(--panel);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  opacity:0;transform:translateY(16px);
+}
+.friend-card.visible{opacity:1;transform:translateY(0);}
+.friend-card:hover{transform:translateY(-8px);box-shadow:0 22px 48px rgba(0,0,0,.55);border-color:var(--red);}
+.friend-photo{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#050505;}
+.friend-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block;}
+.friend-card:hover .friend-photo img{transform:scale(1.06);}
+.friend-photo .play-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0);transition:background .2s;opacity:0;}
+.friend-card:hover .friend-photo .play-ov{opacity:1;background:rgba(0,0,0,.15);}
+.friend-photo .play-ov i{font-size:1.6rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.friend-photo video{width:100%;height:100%;object-fit:cover;display:block;}
+.friend-photo .vid-badge{position:absolute;top:.5rem;left:.5rem;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:.72rem;padding:.15rem .5rem;border-radius:3px;display:flex;align-items:center;gap:.3rem;}
+.friend-photo .vid-badge i{font-size:.7rem;}
+
+/* ============ VIDEOS PAGE (big single featured video + rail) ============ */
+.video-hero{
+  position:relative;max-width:1500px;margin:0 auto;padding:0 4vw 2.5rem;
+}
+.video-hero-frame{
+  position:relative;width:100%;border-radius:10px;overflow:hidden;
+  background:#000;border:1px solid var(--hair);
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+  aspect-ratio:16/9;
+}
+.video-hero-frame video{width:100%;height:100%;object-fit:contain;background:#000;display:block;}
+.video-hero-meta{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  margin-top:1.1rem;
+}
+.video-hero-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.03em;}
+.video-hero-sub{font-size:.8rem;color:var(--grey-2);margin-top:.25rem;}
+.video-hero-count{font-size:.72rem;color:var(--grey-2);letter-spacing:.08em;text-transform:uppercase;}
+
+.video-rows{padding:0 0 5rem;max-width:1500px;margin:0 auto;}
+
+@media(max-width:900px){
+  .video-hero-frame{aspect-ratio:9/13;}
+}
+
+/* ============ SINGLE BIG VIDEO PAGE (one immersive full video, no rail) ============ */
+.bigvideo-wrap{
+  max-width:1600px;margin:0 auto;padding:0 4vw 4rem;
+}
+.bigvideo-frame{
+  position:relative;width:100%;border-radius:12px;overflow:hidden;
+  background:#000;border:1px solid var(--hair);
+  box-shadow:0 40px 90px rgba(0,0,0,.6);
+  aspect-ratio:16/9;
+}
+.bigvideo-frame video{width:100%;height:100%;object-fit:contain;background:#000;display:block;}
+.bigvideo-caption{
+  margin-top:1.4rem;max-width:760px;
+}
+.bigvideo-caption h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.03em;margin-bottom:.5rem;}
+.bigvideo-caption p{font-size:.92rem;color:var(--grey-1);line-height:1.7;}
+
+@media(max-width:900px){
+  .bigvideo-frame{aspect-ratio:9/13;}
+}
+
+/* LIGHTBOXES */
+.lightbox{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
+.lightbox.active{opacity:1;visibility:visible;}
+.lightbox-img{max-width:min(90vw,1050px);max-height:86vh;object-fit:contain;border-radius:6px;}
+.lightbox-video{max-width:min(90vw,1050px);max-height:86vh;border-radius:6px;background:#000;}
+.lb-close,.lb-nav{background:rgba(255,255,255,.08);border:1px solid var(--hair);color:var(--grey-1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;border-radius:50%;}
+.lb-close{position:fixed;top:1.4rem;right:1.4rem;width:44px;height:44px;font-size:1.05rem;}
+.lb-close:hover{color:#fff;border-color:var(--red);}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:1.05rem;}
+.lb-nav:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.lb-prev{left:1.4rem;} .lb-next{right:1.4rem;}
+.lb-counter{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.1em;color:var(--grey-2);}
+
+footer{padding:2.2rem 4vw;border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em;}
+.footer-brand span{color:var(--red);}
+.footer-sub{font-size:.72rem;letter-spacing:.1em;color:var(--grey-2);text-transform:uppercase;}
+
+.player{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;
+  background:rgba(20,20,20,.95);border:1px solid var(--hair);border-left:3px solid var(--red);
+  display:flex;align-items:center;gap:.8rem;padding:.6rem 1.2rem;border-radius:4px;
+  opacity:0;animation:slideUp .6s .4s forwards;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.player-btn{background:none;border:none;color:var(--red);font-size:1rem;cursor:pointer;transition:transform .2s;padding:0;line-height:1;}
+.player-btn:hover{transform:scale(1.2);}
+.player-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey-2);}
+.player-bars{display:flex;align-items:center;gap:2px;height:12px;}
+.player-bars span{width:2px;background:var(--red);border-radius:1px;height:4px;transition:height .2s;}
+.player.playing .player-bars span{animation:barBounce .9s ease-in-out infinite;}
+.player-bars span:nth-child(1){animation-delay:0s;}
+.player-bars span:nth-child(2){animation-delay:.15s;}
+.player-bars span:nth-child(3){animation-delay:.3s;}
+@keyframes barBounce{0%,100%{height:4px;}50%{height:12px;}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero{min-height:70vh;padding:0 1.2rem 2.4rem;}
+  .info-col,.shelf,.strip,.cover,.rows-section,.friends-grid,.video-hero,.video-rows{padding-left:1.2rem;padding-right:1.2rem;}
+  .row-head{padding:0;}
+  .rail{padding-left:0;padding-right:0;}
+  .rcard{height:220px;width:160px;}
+  .rcard:hover{transform:translateY(-8px) scale(1.08);}
+  .shelf-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+  .friends-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;}
+  footer{padding:1.6rem 1.2rem;flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <button class="logo" data-nav="home">prajwal ghormare</button>
+  <div class="nav-links">
+    <a data-nav="home" class="active">Home</a>
+    <a data-nav="photos">Photos</a>
+    <a data-nav="videos">Videos</a>
+    <a data-nav="bigvideo">Feature</a>
+    <a data-nav="friends">Friends</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a data-nav="home">Home</a>
+  <a data-nav="photos">Photos</a>
+  <a data-nav="videos">Videos</a>
+  <a data-nav="bigvideo">Feature</a>
+  <a data-nav="friends">Friends</a>
+</div>
+
+<!-- ============ HOME VIEW ============ -->
+<div class="view active-view" id="view-home">
+  <section class="hero">
+    <div class="hero-bg" style="background-image:url('assets/photos/624505049_17905735656182773_2406870102889258837_n.jpg')"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="eyebrow-row">
+        <span class="badge">2024 ~ 2026</span>
+        <span>Ongoing Series</span>
+        <span>·</span>
+        <span>Waikato Edition</span>
+      </div>
+      <h1 class="title">prajwal<span class="r">ghormare</span></h1>
+      <div class="match"><span class="match-pct">100% Match</span><span class="match-label">A journey worth rewatching</span></div>
+      <div class="meta-row">
+        <span><i class="bi bi-star-fill" style="color:#e5b711"></i> 335+ Days Later</span>
+        <span><i class="bi bi-people-fill" style="color:var(--red)"></i> Friendship</span>
+        <span><i class="bi bi-hd"></i> HD</span>
+      </div>
+      <p class="synopsis">Every great story begins with a single decision. Leaving Nagpur, starting over in New Zealand, making lifelong friendships, surviving assignments, celebrating the little wins, and collecting memories along the way. This isn't just a university journey—it's the story of growing into the person you were meant to become.</p>
+      <div class="action-row">
+        <button class="btn-play" data-nav="photos"><i class="bi bi-play-fill"></i> Browse Photos</button>
+        <button class="btn-play" data-nav="videos"><i class="bi bi-play-fill"></i> Watch Videos</button>
+        <button class="btn-play" data-nav="bigvideo"><i class="bi bi-play-fill"></i> Play Feature</button>
+        <button class="btn-play" data-nav="friends"><i class="bi bi-play-fill"></i> Meet the Friends</button>
+      </div>
+      <p class="cast-line"><b>Starring:</b> Prajwal Ghormare & Friends</p>
+      <p class="cast-line"><b>Genres:</b> Friendship, Coming-of-age, Feel-good</p>
+    </div>
+  </section>
+
+  <div class="info-col">
+    <div class="highlights">
+      <div class="hl-header"><h2>Highlights</h2><span>Season 1 · 7 moments</span></div>
+      <div class="hl-rail" id="hlRail"></div>
+    </div>
+  </div>
+
+  <section class="shelf">
+    <h2>On the shelf</h2>
+    <div class="shelf-grid">
+      <div class="tile" data-nav="photos">
+        <img src="assets/photos/650840369_17987760200951386_8861875334253628911_n.jpeg" alt="Photos">
+        <div class="tile-body">
+          <div class="tile-kicker">Issue 01 · Photo Gallery</div>
+          <div class="tile-title">Photos</div>
+          <div class="tile-sub">Every smile, captured</div>
+        </div>
+      </div>
+      <div class="tile" data-nav="videos">
+        <img src="assets/photos/616244717_17981000837951386_367922376016027173_n.jpeg" alt="Videos">
+        <div class="tile-body">
+          <div class="tile-kicker">Issue 02 · Motion Picture</div>
+          <div class="tile-title">Videos</div>
+          <div class="tile-sub">Moments that move</div>
+        </div>
+      </div>
+      <div class="tile" data-nav="bigvideo">
+        <img src="assets/photos/650840369_17987760200951386_8861875334253628911_n.jpeg" alt="Feature">
+        <div class="tile-body">
+          <div class="tile-kicker">Issue 03 · The Feature</div>
+          <div class="tile-title">Watch</div>
+          <div class="tile-sub">One story, full screen</div>
+        </div>
+      </div>
+      <div class="tile" data-nav="friends">
+        <img src="assets/photos/Insta_Saver_@prajwal_ghormare_post_3644558395504905430_1440x1440_7%20(1).jpg" alt="Friends">
+        <div class="tile-body">
+          <div class="tile-kicker">Issue 04 · The Cast</div>
+          <div class="tile-title">Friends</div>
+          <div class="tile-sub">The people in the story</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="stat"><b>600+</b><span>Days of friendship</span></div>
+    <div class="stat"><b>40+</b><span>Memories archived</span></div>
+    <div class="stat"><b>2024–26</b><span>Years covered</span></div>
+    <div class="stat"><b>∞</b><span>Still going</span></div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Prajwal <span>Ghormare</span></div>
+    <div class="footer-sub">✦ The Chronicle · Front Page ✦</div>
+  </footer>
+</div><!-- /view-home -->
+
+<!-- ============ PHOTOS VIEW ============ -->
+<div class="view" id="view-photos">
+  <section class="cover">
+    <p class="cover-eyebrow">✦ Issue No. 01 · 2024–2026 ✦</p>
+    <h1 class="cover-title">Photo <span>Gallery</span></h1>
+    <p class="cover-sub">Every argument, every joke, every small moment — somehow becomes a memory worth keeping.</p>
+  </section>
+  <section class="rows-section" id="rows-photos"></section>
+  <footer>
+    <div class="footer-brand">Prajwal <span>Ghormare</span></div>
+    <div class="footer-sub">✦ Issue 01 · Photos ✦</div>
+  </footer>
+</div>
+
+<!-- ============ VIDEOS VIEW (big featured video + rail of all videos) ============ -->
+<div class="view" id="view-videos">
+  <section class="cover">
+    <p class="cover-eyebrow">✦ Issue No. 02 · Now Playing ✦</p>
+    <h1 class="cover-title">Video <span>Collection</span></h1>
+    <p class="cover-sub">The moments that were too good to just be photos. Press play.</p>
+  </section>
+
+  <section class="video-hero">
+    <div class="video-hero-frame">
+      <video id="mainVideoPlayer" controls playsinline></video>
+    </div>
+    <div class="video-hero-meta">
+      <div>
+        <div class="video-hero-title" id="mainVideoTitle">Featured</div>
+        <div class="video-hero-sub" id="mainVideoSub">Tap any thumbnail below to play it here</div>
+      </div>
+      <div class="video-hero-count" id="mainVideoCount"></div>
+    </div>
+  </section>
+
+  <section class="video-rows" id="rows-videos"></section>
+
+  <footer>
+    <div class="footer-brand">Prajwal <span>Ghormare</span></div>
+    <div class="footer-sub">✦ Issue 02 · Videos ✦</div>
+  </footer>
+</div>
+
+<!-- ============ BIG SINGLE VIDEO VIEW (one immersive full-width feature video) ============ -->
+<div class="view" id="view-bigvideo">
+  <section class="cover">
+    <p class="cover-eyebrow">✦ Issue No. 03 · The Feature ✦</p>
+    <h1 class="cover-title">The <span>Feature</span></h1>
+    <p class="cover-sub">One video, full screen, no distractions.</p>
+  </section>
+
+  <section class="bigvideo-wrap">
+    <div class="bigvideo-frame">
+      <video id="bigVideoPlayer" controls playsinline preload="metadata"
+             poster="assets/photos/650840369_17987760200951386_8861875334253628911_n.jpeg">
+        <source src="assets/videos/Prajwal%20Ghormare%20%F0%9F%8E%93!!.m4v" type="video/mp4">
+      </video>
+    </div>
+    <div class="bigvideo-caption">
+      <h2>With The Squad</h2>
+      <p>The moment that says it all — no captions needed, just watch. This is the one video that sums up the whole journey.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">Prajwal <span>Ghormare</span></div>
+    <div class="footer-sub">✦ Issue 03 · Feature ✦</div>
+  </footer>
+</div>
+
+<!-- ============ FRIENDS VIEW (photo gallery) ============ -->
+<div class="view" id="view-friends">
+  <section class="cover">
+    <p class="cover-eyebrow">✦ Issue No. 04 · The Cast ✦</p>
+    <h1 class="cover-title">Meet the <span>Friends</span></h1>
+    <p class="cover-sub">The people who made every day worth showing up for.</p>
+  </section>
+  <div class="friends-grid" id="friendsGrid"></div>
+  <footer>
+    <div class="footer-brand">Prajwal <span>Ghormare</span></div>
+    <div class="footer-sub">✦ Issue 04 · Friends ✦</div>
+  </footer>
+</div>
+
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="bi bi-chevron-left"></i></button>
+  <img class="lightbox-img" id="lbImg" alt="">
+  <video class="lightbox-video" id="lbVideo" controls playsinline style="display:none;"></video>
+  <button class="lb-nav lb-next" id="lbNext"><i class="bi bi-chevron-right"></i></button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<div class="player" id="player">
+  <button class="player-btn" id="playBtn"><i class="bi bi-play-fill" id="playIcon"></i></button>
+  <span class="player-label">Theme</span>
+  <div class="player-bars"><span></span><span></span><span></span></div>
+  <audio id="bgAudio" loop><source src="kalyani.m4a" type="audio/mp4"></audio>
+</div>
+
+<script>
+/* ── SCROLL-AWARE NAV ── */
+const mainNav=document.getElementById('mainNav');
+function onScroll(){ mainNav.classList.toggle('scrolled', window.scrollY>40); }
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ── VIEW SWITCHING ── */
+const viewNames=['home','photos','videos','bigvideo','friends'];
+const views={}; viewNames.forEach(n=>views[n]=document.getElementById('view-'+n));
+let inited={};
+
+function goTo(name){
+  if(!views[name])return;
+  viewNames.forEach(n=>views[n].classList.toggle('active-view',n===name));
+  document.querySelectorAll('.nav-links a, .mobile-drawer a').forEach(a=>a.classList.toggle('active',a.dataset.nav===name));
+  window.scrollTo({top:0,behavior:'auto'});
+  mobileDrawer.classList.remove('open'); hamburger.classList.remove('open');
+  if(!inited[name]){ inited[name]=true; initView(name); }
+  requestAnimationFrame(()=>{
+    document.querySelectorAll(`#view-${name} .rcard:not(.visible), #view-${name} .friend-card:not(.visible)`).forEach(el=>cardObserver.observe(el));
+  });
+  /* pause the videos-page player when leaving the Videos page */
+  if(name!=='videos'){
+    const mp=document.getElementById('mainVideoPlayer');
+    if(mp) mp.pause();
+  }
+  /* pause the single feature video when leaving that page */
+  if(name!=='bigvideo'){
+    const bv=document.getElementById('bigVideoPlayer');
+    if(bv) bv.pause();
+  }
+}
+document.querySelectorAll('[data-nav]').forEach(el=>{
+  el.addEventListener('click', e=>{ e.preventDefault(); goTo(el.dataset.nav); });
+});
+
+const hamburger=document.getElementById('hamburger'), mobileDrawer=document.getElementById('mobileDrawer');
+hamburger.addEventListener('click', ()=>{
+  const open=hamburger.classList.toggle('open');
+  mobileDrawer.classList.toggle('open', open);
+});
+
+const cardObserver=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'), i*35); cardObserver.unobserve(e.target); } });
+},{threshold:.08});
+
+/* ── HIGHLIGHT REEL (home page) ── */
+const HIGHLIGHTS = [
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3415445366940558095_1440x1440_23.jpg", title:"Leaving Home — The Beginning", desc:"Every journey starts with one brave decision. Leaving Nagpur behind, Prajwal began a new chapter in New Zealand, carrying dreams bigger than his suitcase."},
+  {src:"assets/photos/unidays1.jpg", title:"First Days at Waikato", desc:"New campus, unfamiliar faces, and countless firsts. Every lecture, every walk across campus, and every challenge slowly became part of a new routine."},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3644558395504905430_1440x1440_7.jpg", title:"Finding His People", desc:"Some friendships happen when you least expect them. What started as simple conversations turned into a support system that made New Zealand feel a little more like home."},
+  {src:"assets/photos/650840369_17987760200951386_8861875334253628911_n.jpeg", title:"The Journey Continues", desc:"From a student arriving in New Zealand with big dreams to someone filled with unforgettable memories and lifelong friendships, this story is still being written."},
+];
+
+function buildHighlights(){
+  const rail=document.getElementById('hlRail');
+  if(!rail) return;
+  rail.innerHTML='';
+  HIGHLIGHTS.forEach((h,idx)=>{
+    const card=document.createElement('div'); card.className='hl-card';
+    card.innerHTML=`<div class="hl-thumb"><span class="hl-num">${idx+1}</span><img src="${h.src}" alt="${h.title}" loading="lazy" onerror="this.closest('.hl-card').style.display='none'"></div><div class="hl-body"><h3>${h.title}</h3><p>${h.desc}</p></div>`;
+    card.addEventListener('click', ()=>openPhotoLb(HIGHLIGHTS, idx));
+    rail.appendChild(card);
+  });
+}
+document.addEventListener('DOMContentLoaded', buildHighlights);
+
+/* ── DATA (grouped by date, becomes Netflix rows) ── */
+/* All paths normalized to assets/photos/ — put every uploaded photo in that one folder */
+const PHOTO_GROUPS = [
+  { label:"Early Days", items:[
+    {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3415445366940558095_1440x1440_23.jpg"},
+    {src:"assets/photos/unidays1.jpg"},
+    {src:"assets/photos/unidays2.jpg"},
+    {src:"assets/photos/unidays3.jpg"},
+    {src:"assets/photos/Screenshot 2026-07-26 at 4.46.08 PM.jpg"},
+    {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3490980784045514555_1080x612_15_037 copy.jpg"},
+    {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3490980784045514555_1080x612_15_047 copy.jpg"},
+    {src:"assets/photos/gulab jamun 2 .jpg"},
+    {src:"assets/photos/cooking 1.jpg"},
+    {src:"assets/photos/Untitled 2_119.jpg"}
+  ]},
+  { label:"Recent Memories", items:[
+    {src:"assets/photos/624505049_17905735656182773_2406870102889258837_n.jpg"},
+    {src:"assets/photos/trad1.jpg"},
+    {src:"assets/photos/trad2.jpg"},
+    {src:"assets/photos/trad3.jpg"},
+    {src:"assets/photos/trad4.jpg"},
+    {src:"assets/photos/616244717_17981000837951386_367922376016027173_n.jpeg"},
+    {src:"assets/photos/650840369_17987760200951386_8861875334253628911_n.jpeg"},
+  ]}
+];
+
+function attachRailArrows(wrap){
+  const rail=wrap.querySelector('.rail');
+  const leftBtn=wrap.querySelector('.rail-arrow.left');
+  const rightBtn=wrap.querySelector('.rail-arrow.right');
+  const scrollAmt=()=>rail.clientWidth*0.85;
+  leftBtn.addEventListener('click', ()=>rail.scrollBy({left:-scrollAmt(),behavior:'smooth'}));
+  rightBtn.addEventListener('click', ()=>rail.scrollBy({left:scrollAmt(),behavior:'smooth'}));
+}
+
+function buildPhotoRows(){
+  const container=document.getElementById('rows-photos');
+  container.innerHTML='';
+  let allItems=[]; let globalIdx=0;
+  PHOTO_GROUPS.forEach(group=>{
+    const block=document.createElement('div'); block.className='row-block';
+    block.innerHTML=`<div class="row-head"><h3>${group.label}</h3><span>${group.items.length} photos</span></div>
+      <div class="rail-wrap">
+        <button class="rail-arrow left"><i class="bi bi-chevron-left"></i></button>
+        <div class="rail"></div>
+        <button class="rail-arrow right"><i class="bi bi-chevron-right"></i></button>
+      </div>`;
+    const rail=block.querySelector('.rail');
+    group.items.forEach(item=>{
+      const idx=globalIdx++; allItems.push(item);
+      const card=document.createElement('div'); card.className='rcard';
+      card.innerHTML=`<img src="${item.src}" alt="Photo" loading="lazy" onerror="this.closest('.rcard').style.display='none'"><span class="num-badge">${idx+1}</span><div class="play-ov"><i class="bi bi-arrows-angle-expand"></i></div><div class="card-info"><span class="ci-label"><i class="bi bi-camera-fill"></i>${group.label}</span></div>`;
+      card.addEventListener('click',()=>openPhotoLb(allItems, idx));
+      rail.appendChild(card);
+    });
+    container.appendChild(block);
+    attachRailArrows(block.querySelector('.rail-wrap'));
+  });
+  return allItems;
+}
+
+let photoItemsFlat=[];
+
+/* ── VIDEOS DATA ──
+   Add every video you want on the Videos page here. Group them however you like.
+   Each item: {src:"assets/videos/xyz.mp4", title:"...", desc:"...", poster:"assets/photos/thumb.jpg" (optional)} */
+const VIDEO_GROUPS = [
+  { label:"All Videos", items:[
+    {src:"assets/videos/gulab jamun.mp4", title:"Gulab Jamun Night", desc:"A little kitchen chaos, a lot of laughs."},
+    {src:"assets/videos/friends.mp4", title:"With The Squad", desc:"Just another day being ridiculous together."}
+  ]}
+];
+
+let videoItemsFlat=[];
+
+function setMainVideo(item, idx, total){
+  const mp=document.getElementById('mainVideoPlayer');
+  const titleEl=document.getElementById('mainVideoTitle');
+  const subEl=document.getElementById('mainVideoSub');
+  const countEl=document.getElementById('mainVideoCount');
+  if(!mp) return;
+  mp.pause();
+  mp.src=item.src;
+  if(item.poster) mp.poster=item.poster; else mp.removeAttribute('poster');
+  mp.load();
+  mp.play().catch(()=>{ /* autoplay may be blocked, that's fine */ });
+  if(titleEl) titleEl.textContent=item.title||'Featured';
+  if(subEl) subEl.textContent=item.desc||'';
+  if(countEl) countEl.textContent=`Video ${idx+1} of ${total}`;
+  document.querySelector('.video-hero')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function buildVideoRows(){
+  const container=document.getElementById('rows-videos');
+  if(!container) return;
+  container.innerHTML='';
+  let allItems=[]; let globalIdx=0;
+  VIDEO_GROUPS.forEach(group=>{
+    group.items.forEach(it=>allItems.push(it));
+  });
+  videoItemsFlat=allItems;
+
+  VIDEO_GROUPS.forEach(group=>{
+    const block=document.createElement('div'); block.className='row-block';
+    block.innerHTML=`<div class="row-head"><h3>${group.label}</h3><span>${group.items.length} videos</span></div>
+      <div class="rail-wrap">
+        <button class="rail-arrow left"><i class="bi bi-chevron-left"></i></button>
+        <div class="rail"></div>
+        <button class="rail-arrow right"><i class="bi bi-chevron-right"></i></button>
+      </div>`;
+    const rail=block.querySelector('.rail');
+    group.items.forEach(item=>{
+      const idx=globalIdx++;
+      const card=document.createElement('div'); card.className='rcard video-card';
+      card.innerHTML=`<video src="${item.src}" ${item.poster?`poster="${item.poster}"`:''} muted playsinline preload="metadata" onerror="this.closest('.rcard').style.display='none'"></video><span class="num-badge">${idx+1}</span><div class="play-ov"><i class="bi bi-play-circle-fill"></i></div><div class="card-info"><span class="ci-label"><i class="bi bi-camera-video-fill"></i>${item.title||group.label}</span></div>`;
+      card.addEventListener('click', ()=>setMainVideo(item, idx, allItems.length));
+      rail.appendChild(card);
+    });
+    container.appendChild(block);
+    attachRailArrows(block.querySelector('.rail-wrap'));
+  });
+
+  if(allItems.length){ setMainVideo(allItems[0], 0, allItems.length); }
+}
+
+/* ── FRIENDS PAGE — simple photo + video gallery (no names/roles/notes) ──
+   Edit this array with the actual photos/videos you want shown here.
+   Photos: {src:"assets/photos/xyz.jpg"}
+   Videos: {src:"assets/videos/xyz.mp4", type:"video"}  ← put video files in assets/videos/
+   For a video thumbnail, add poster:"assets/photos/thumb.jpg" (optional). */
+const FRIENDS = [
+  {src:"assets/photos/357847908_1477427589726916_3053514014304961759_n.jpg"},
+  {src:"assets/photos/623697130_18012642638660055_7424313283328927550_n.jpg"},
+  {src:"assets/photos/358786817_593873529302255_271037225496497232_n.webp"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3415439504863735214_719x719_24 (1).jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3415439504863735214_719x719_24 (1) copy.jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3644558395504905430_1440x1440_7.jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3644558395504905430_1440x1440_7 (1).jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3495922801343135760_1440x1440_12.jpg"},
+  {src:"assets/photos/Insta_Saver_@Insta_Saver_@prajwal_ghormare_post_3495922801343135760_1440x1440_12 (2).jpg"},
+  {src:"assets/photos/Insta_Saver_@Insta_Saver_@prajwal_ghormare_post_3495922801343135760_1440x1440_12 (1).jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3477793999014545592_1440x1440_16 (2).jpg"},
+  {src:"assets/photos/cooking 2.jpg"},
+  {src:"assets/photos/Untitled_096.jpg"},
+  {src:"assets/photos/Insta_Saver_@prajwal_ghormare_post_3600367388488244081_1440x1439_8 (2).jpg"},
+  {src:"assets/photos/balloons with friends 2 .jpg"},
+  {src:"assets/photos/balloons with friends 3 .jpg"},
+  {src:"assets/photos/horror r 2 .jpg"},
+  {src:"assets/photos/horror r 3 .jpg"},
+];
+
+function buildFriends(){
+  const grid=document.getElementById('friendsGrid');
+  if(!grid) return;
+  grid.innerHTML='';
+  FRIENDS.forEach((f,idx)=>{
+    const card=document.createElement('div'); card.className='friend-card';
+    const isVideo=f.type==='video';
+    const thumbMedia = isVideo
+      ? `<video src="${f.src}" ${f.poster?`poster="${f.poster}"`:''} muted playsinline preload="metadata" onerror="this.closest('.friend-card').style.display='none'"></video><span class="vid-badge"><i class="bi bi-camera-video-fill"></i>Video</span>`
+      : `<img src="${f.src}" alt="Photo" loading="lazy" onerror="this.closest('.friend-card').style.display='none'">`;
+    card.innerHTML=`<div class="friend-photo">${thumbMedia}<div class="play-ov"><i class="bi ${isVideo?'bi-play-circle-fill':'bi-arrows-angle-expand'}"></i></div></div>`;
+    card.addEventListener('click', ()=>{
+      openPhotoLb(FRIENDS, idx);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function initView(name){
+  if(name==='photos'){
+    photoItemsFlat = buildPhotoRows();
+    document.querySelectorAll('#view-photos .rcard').forEach(el=>cardObserver.observe(el));
+  }
+  if(name==='videos'){
+    buildVideoRows();
+    document.querySelectorAll('#view-videos .rcard').forEach(el=>cardObserver.observe(el));
+  }
+  if(name==='friends'){
+    buildFriends();
+    document.querySelectorAll('#view-friends .friend-card').forEach(el=>cardObserver.observe(el));
+  }
+}
+
+/* ── PHOTO / VIDEO LIGHTBOX ── */
+const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbVideo=document.getElementById('lbVideo'), lbCounter=document.getElementById('lbCounter');
+let lbItems=[], lbCurrent=0;
+function renderLbItem(){
+  const item=lbItems[lbCurrent];
+  if(item.type==='video'){
+    lbVideo.pause();
+    lbVideo.src=item.src;
+    lbVideo.style.display='block';
+    lbImg.style.display='none';
+    lbVideo.load();
+  } else {
+    lbVideo.pause();
+    lbVideo.removeAttribute('src');
+    lbVideo.style.display='none';
+    lbImg.style.display='block';
+    lbImg.src=item.src;
+  }
+  lbCounter.textContent=(lbCurrent+1)+' / '+lbItems.length;
+}
+function openPhotoLb(items, idx){
+  lbItems=items; lbCurrent=idx;
+  renderLbItem();
+  lb.classList.add('active');
+}
+function closePhotoLb(){ lb.classList.remove('active'); lbVideo.pause(); }
+function navPhotoLb(dir){
+  lbCurrent=(lbCurrent+dir+lbItems.length)%lbItems.length;
+  renderLbItem();
+}
+document.getElementById('lbClose').addEventListener('click', closePhotoLb);
+lb.addEventListener('click', e=>{ if(e.target===lb) closePhotoLb(); });
+document.getElementById('lbPrev').addEventListener('click', e=>{ e.stopPropagation(); navPhotoLb(-1); });
+document.getElementById('lbNext').addEventListener('click', e=>{ e.stopPropagation(); navPhotoLb(1); });
+let ptx=0;
+lb.addEventListener('touchstart', e=>{ ptx=e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].clientX-ptx; if(Math.abs(dx)>50) navPhotoLb(dx<0?1:-1); }, {passive:true});
+
+document.addEventListener('keydown', e=>{
+  if(lb.classList.contains('active')){
+    if(e.key==='Escape') closePhotoLb();
+    if(e.key==='ArrowLeft') navPhotoLb(-1);
+    if(e.key==='ArrowRight') navPhotoLb(1);
+  }
+});
+
+inited.home=true;
+</script>
+<script>
+/* ── BACKGROUND MUSIC (Netflix-style player widget) ── */
+(function () {
+  const STORAGE_KEY = "bgAudioStateRP";
+  function pickStore() {
+    try { localStorage.setItem("__t__","1"); localStorage.removeItem("__t__"); return localStorage; } catch(e){}
+    try { sessionStorage.setItem("__t__","1"); sessionStorage.removeItem("__t__"); return sessionStorage; } catch(e){}
+    return null;
+  }
+  const store = pickStore();
+  function readState(){ if(!store) return null; try{ const r=store.getItem(STORAGE_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
+  function writeState(s){ if(!store) return; try{ store.setItem(STORAGE_KEY, JSON.stringify(s)); }catch(e){} }
+  function init(){
+    const audio=document.getElementById("bgAudio");
+    const playBtn=document.getElementById("playBtn");
+    const playIcon=document.getElementById("playIcon");
+    const playerEl=document.getElementById("player");
+    const label=playerEl?playerEl.querySelector(".player-label"):null;
+    const defaultLabel=label?label.textContent:"";
+    function setUI(p){ if(playIcon) playIcon.className=p?"bi bi-pause-fill":"bi bi-play-fill"; if(playerEl) playerEl.classList.toggle("playing",p); }
+    function errLabel(t){ if(label){ label.textContent=t; label.style.color="#e07b7b"; } }
+    if(audio){ audio.addEventListener("error",()=>{
+      const err=audio.error;
+      const msgs={1:"Audio load aborted",2:"Network error loading audio",3:"Audio file can't be decoded",4:"Audio file not found"};
+      errLabel(err?(msgs[err.code]||"Audio error"):"Audio error");
+    }); }
+    if(playBtn&&audio){ playBtn.addEventListener("click",()=>{
+      if(audio.paused){ audio.play().then(()=>setUI(true)).catch(()=>{ setUI(false); if(label&&label.textContent===defaultLabel) errLabel("Tap again to allow audio"); }); }
+      else { audio.pause(); setUI(false); }
+    }); }
+    if(!audio) return;
+    audio.addEventListener("play",()=>setUI(true));
+    audio.addEventListener("pause",()=>setUI(false));
+    try{
+      const saved=readState(); let resumed=false;
+      if(saved && typeof saved.time==="number"){
+        const seek=()=>{ if(audio.readyState>=1) audio.currentTime=saved.time; else audio.addEventListener("loadedmetadata",()=>{audio.currentTime=saved.time;},{once:true}); };
+        seek();
+        if(saved.playing) audio.play().then(()=>{resumed=true;}).catch(()=>{});
+      }
+      function unlock(){ if(resumed||audio.paused===false){cleanup();return;} const s=readState(); if(s&&s.playing&&audio.paused) audio.play().catch(()=>{}); cleanup(); }
+      function cleanup(){ document.removeEventListener("click",unlock); document.removeEventListener("keydown",unlock); document.removeEventListener("touchstart",unlock); }
+      document.addEventListener("click",unlock); document.addEventListener("keydown",unlock); document.addEventListener("touchstart",unlock);
+      setInterval(()=>{ writeState({time:audio.currentTime||0, playing:!audio.paused}); },1000);
+      window.addEventListener("beforeunload",()=>{ writeState({time:audio.currentTime||0, playing:!audio.paused}); });
+    }catch(e){}
+  }
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
